@@ -1,6 +1,6 @@
 
 > [!note]
-> This repo is a part of the complete instruction on [r4ven.me](https://r4ven.me/en/automation/universalnyy-poisk-i-ispolzovanie-cli-komand-cherez-rofi/)how to set up convenient search, copying, and pasting of long shell commands from a pre-prepared list in Linux using the universal launcher `rofi`.
+> This repo is a part of the complete instruction on [r4ven.me](https://r4ven.me/en/automation/universalnyy-poisk-i-ispolzovanie-cli-komand-cherez-rofi/) how to set up convenient search, copying, and pasting of long shell commands from a pre-prepared list in Linux using the universal launcher `rofi`.
 
 ## A Small Demo
 
@@ -22,11 +22,12 @@ I find this method very convenient for work. It’s often necessary to reuse cer
 ## How to configure
 
 Before configuring, you need to install `rofi` itself:
+
 > [!note]
 > Additionally, install utilities for clipboard interaction and sending key press actions for your graphical stack.
 
 ```bash
-sudo apt update && sudo apt install rofi
+sudo apt update && sudo apt install git curl rofi
 
 # For X11
 sudo apt install xclip xdotool
@@ -35,54 +36,31 @@ sudo apt install xclip xdotool
 sudo apt install wl-copy wtype
 ```
 
-Create the `rofi` configuration directory:
+Clone the repo:
 
 ```bash
-mkdir -p ~/.config/rofi
+git clone https://github.com/r4ven-me/rofi ~/.config/rofi
 ```
 
-Downloading the main configuration `rofi` file:
-
-```bash
-curl -fsSL --output ~/.config/rofi/config.rasi \
-    https://raw.githubusercontent.com/r4ven-me/rofi/main/config.rasi
-```
-
-Download `rofi` theme file (Nord palette):
-
-```bash
-curl -fsSL --output ~/.config/rofi/nord.rasi \
-    https://raw.githubusercontent.com/r4ven-me/rofi/main/nord.rasi
-```
-
-Now you need to create a file with a list of our commands, which we will access via `rofi`:
+Add/edit your own commands in file:
 
 ```bash
 vim ~/.config/rofi/commands.list
 ```
 
 The file format is as follows:
+
 ```bash
 [command description] actual_command
 ```
 
-Or download a ready-made collection of commands:
+Make the script `cmd.sh` executable:
 
 ```bash
-curl -fsSL --output ~/.config/rofi/commands.list \
-    https://raw.githubusercontent.com/r4ven-me/rofi/main/commands.list
-```
-
-Next, we need to create a script that will take commands from the file and pass them to `rofi`:
-
-```bash
-curl -fsSL --output ~/.config/rofi/cmd.sh \
-    https://raw.githubusercontent.com/r4ven-me/rofi/main/cmd.sh
-
 chmod +x ~/.config/rofi/cmd.sh
 ```
 
-Install Powerline font Hack Nerd Font Mono:
+Optional: install Powerline font Hack Nerd Font Mono:
 
 ```bash
 sudo mkdir /usr/share/fonts/Hack
@@ -101,3 +79,9 @@ And try to call `rofi` from the console:
 ```
 ~/.config/rofi/cmd.sh
 ```
+
+If everything is successful, assign a hotkey for easy calling:
+
+![](https://r4ven.me/automation/universalnyy-poisk-i-ispolzovanie-cli-komand-cherez-rofi/attachments/r4ven-me-2026-02-01-universalnyy-poisk-i-ispolzovanie-cli-komand-cherez-rofi-4.jpeg)
+
+Enjoy!
