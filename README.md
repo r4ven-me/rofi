@@ -5,6 +5,7 @@
 ## A Small Demo
 
 A short GIF demo of the final result:
+
 ![](https://r4ven.me/automation/universalnyy-poisk-i-ispolzovanie-cli-komand-cherez-rofi/attachments/r4ven-me-2026-02-01-universalnyy-poisk-i-ispolzovanie-cli-komand-cherez-rofi-1.gif)
 
 It all works very simply. Call the `rofi` menu, then search for the desired command:
